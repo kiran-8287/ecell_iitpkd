@@ -53,14 +53,14 @@ const teamData = [
     },
     {
         name: 'Apoorva Sai Kaushik',
-        role: 'Event Coordinator',
+        role: 'Events Team Member',
         image: images['Apoorva_Sai_Kaushik_Nampally.webp'],
         mail: '142501021@smail.iitpkd.ac.in',
         linkedin: 'https://www.linkedin.com/in/apoorva-sai-kaushik-nampally-4575863b8/'
     },
     {
         name: 'Pamu Vedhanth Chandr',
-        role: 'Outreach and Internal Relations',
+        role: 'Outreach and Internal Relations Team Member',
         image: images['Vedhanth_Chandr.webp'],
         mail: '112501022@smail.iitpkd.ac.in',
         linkedin: ''
@@ -70,32 +70,32 @@ const teamData = [
         role: 'Tech Mentor',
         image: images['Sai_Kiran.webp'],
         mail: '142401034@smail.iitpkd.ac.in',
-        linkedin: 'https://www.linkedin.com/in/aashutosh-kr-ray-9b505b312?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app'
+        linkedin: 'https://www.linkedin.com/in/saikiran-vullengala'
     },
     {
         name: 'Mohnish Murugavel',
-        role: 'Outreach and Internal Relations & Tech',
+        role: 'Outreach and Internal Relations Team Member · Tech Team Member',
         image: images['Mohnish_Murugavel.webp'],
         mail: '142501019@smail.iitpkd.ac.in',
         linkedin: 'https://www.linkedin.com/in/mohnish-murugavel-1b50a73b7/'
     },
     {
         name: 'Ridhwiman Gayen',
-        role: 'Tech',
+        role: 'Tech Team Member',
         image: images['Ridhwiman_Gayen.webp'],
         mail: '122601036@smail.iitpkd.ac.in',
         linkedin: 'https://www.linkedin.com/in/ridhwiman-gayen-ab0640425/'
     },
     {
         name: 'Devidyuti K Pisharody',
-        role: 'Media',
+        role: 'Media Team Member',
         image: images['Devidyuti_K_Pisharody.webp'],
         mail: '122601013@smail.iitpkd.ac.in',
         linkedin: 'https://www.linkedin.com/in/devidyuti-k-pisharody-10b88341a/'
     },
     {
         name: 'Ishaan Singh',
-        role: 'Media',
+        role: 'Media Team Member',
         image: images['Ishaan_Singh.webp'],
         mail: '142601017@smail.iitpkd.ac.in',
         linkedin: 'https://www.linkedin.com/search/results/all/?keywords=Ishaan%20Singh&origin=HISTORY&position=0'

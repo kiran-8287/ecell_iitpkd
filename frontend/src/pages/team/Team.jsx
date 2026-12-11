@@ -3,6 +3,16 @@ import UserCard from '../../components/team/UserCard.jsx';
 import { coreTeam, leadership } from '../../components/team/teamGroups.js';
 import './Team.css';
 
+function RosterGrid({ members }) {
+    return (
+        <ul className="team-page__grid" role="list">
+            {members.map((member) => (
+                <li key={member.name}><UserCard {...member} /></li>
+            ))}
+        </ul>
+    );
+}
+
 function Team() {
     return (
         <div className="container team-page">
@@ -19,20 +29,12 @@ function Team() {
 
             <section className="team-page__section" aria-labelledby="team-leadership">
                 <h2 id="team-leadership">Leadership</h2>
-                <ul className="team-page__grid" role="list">
-                    {leadership.map((member) => (
-                        <li key={member.name}><UserCard {...member} /></li>
-                    ))}
-                </ul>
+                <RosterGrid members={leadership} />
             </section>
 
             <section className="team-page__section" aria-labelledby="team-core">
                 <h2 id="team-core">Core Team</h2>
-                <ul className="team-page__grid" role="list">
-                    {coreTeam.map((member) => (
-                        <li key={member.name}><UserCard {...member} /></li>
-                    ))}
-                </ul>
+                <RosterGrid members={coreTeam} />
             </section>
         </div>
     );

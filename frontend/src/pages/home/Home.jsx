@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import EventCard from '../../components/events/EventCard.jsx';
 import HeroSection from '../../components/hero/HeroSection.jsx';
-import PhotoFrame from '../../components/shared/PhotoFrame.jsx';
 import UserCard from '../../components/team/UserCard.jsx';
 import { leadership } from '../../components/team/teamGroups.js';
 import { featuredProgrammes, getEventEditions } from '../../data/events.js';
+import About from '../about/About.jsx';
 import './Home.css';
 
 function Home() {
@@ -30,25 +30,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-about" id="about" tabIndex={-1} aria-labelledby="home-about-heading">
-        <div className="container home-split">
-          <div>
-            <h2 id="home-about-heading">About E-Cell</h2>
-            <p>The Entrepreneurship Cell at IIT Palakkad brings students together to explore entrepreneurship. Through workshops, pitch competitions and showcases, students can work with teammates, test ideas and learn from people who are building ventures.</p>
-            <Link className="text-link" to="/contact">Get in touch <span aria-hidden="true">→</span></Link>
-          </div>
-          <PhotoFrame ratio="16 / 9" placeholder="Wide daylight view of IIT Palakkad campus and the surrounding hills" />
-        </div>
-      </section>
-
-      <section className="container home-campus home-split" aria-labelledby="home-campus-heading">
-        <PhotoFrame ratio="16 / 9" placeholder="Candid photo of IIT Palakkad students working on a prototype or preparing a pitch" />
-        <div>
-          <h2 id="home-campus-heading">From campus</h2>
-          <p>In the Technical Hackathon, teams work against a 48-hour clock to turn a challenge into a working prototype.</p>
-          <Link className="text-link" to="/events/technical-hackathon">Explore the hackathon <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
+      <About />
 
       <section className="container home-team" aria-labelledby="home-team-heading">
         <div className="section-heading">

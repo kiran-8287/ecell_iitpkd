@@ -4,13 +4,14 @@ import ecellLogo from '../../assets/branding/ecell-logo.png';
 import './Navbar.css';
 
 const navLinks = [
+  { to: '/about', label: 'About' },
   { to: '/events', label: 'Events' },
   { to: '/team', label: 'Team' },
   { to: '/contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
-  const { pathname, hash, key } = useLocation();
+  const { key } = useLocation();
   const [openAt, setOpenAt] = useState(null);
   const toggle = useRef(null);
   const menuOpen = openAt !== null && openAt === key;
@@ -59,9 +60,6 @@ export default function Navbar() {
         </button>
         <nav id="site-navigation" className="site-header__nav" aria-label="Main navigation" data-open={menuOpen}>
           <ul>
-            <li>
-              <Link to="/#about" aria-current={pathname === '/' && hash === '#about' ? 'location' : undefined} onClick={selectLink}>About</Link>
-            </li>
             {navLinks.map(({ to, label }) => (
               <li key={to}><NavLink to={to} onClick={selectLink}>{label}</NavLink></li>
             ))}

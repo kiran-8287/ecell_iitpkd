@@ -68,6 +68,8 @@ git push origin main
    - `VITE_API_URL` = `https://your-render-backend.onrender.com`
 6. Click **Deploy**
 
+The [frontend Vercel config](frontend/vercel.json) rewrites page requests to `index.html` so direct links and refreshes work on routes such as `/about` and `/events/technical-hackathon`.
+
 ## 4. Connect Both Services
 
 After both deployments:
@@ -84,7 +86,7 @@ After both deployments:
 
 ## 5. Verify
 
-- Frontend loads at Vercel URL
+- Frontend loads at the Vercel URL and `/about` works when opened directly or refreshed
 - Form submission works (check Render logs)
 - CORS errors? Check `FRONTEND_URL` matches exactly (including `https://`)
 

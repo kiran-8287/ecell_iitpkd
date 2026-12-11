@@ -37,7 +37,7 @@ export default function Footer() {
           <nav aria-label="Footer navigation">
             <h2 className="site-footer__heading">Explore</h2>
             <ul className="site-footer__links">
-              <li><Link to="/#about">About</Link></li>
+              <li><Link to="/about">About</Link></li>
               <li><Link to="/events">Events</Link></li>
               <li><Link to="/team">Team</Link></li>
               <li><Link to="/contact">Contact</Link></li>

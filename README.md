@@ -4,12 +4,13 @@ The official website of the Entrepreneurship Cell at IIT Palakkad. Students can 
 
 | Page | Path | What you’ll find |
 | --- | --- | --- |
-| Home | `/#/` | Animated Palakkad Gap artwork, featured programmes, and an introduction to E-Cell |
-| Events | `/#/events` | The 12 programmes, upcoming and past editions, and details for each activity |
-| Team | `/#/team` | The leadership and core team directory |
-| Contact | `/#/contact` | A form for sending a message to the E-Cell team |
+| Home | `/` | Animated Palakkad Gap artwork, featured programmes, and an introduction to E-Cell |
+| About | `/about` | E-Cell’s mission at IIT Palakkad |
+| Events | `/events` | The 12 programmes, upcoming and past editions, and details for each activity |
+| Team | `/team` | The leadership and core team directory |
+| Contact | `/contact` | A form for sending a message to the E-Cell team |
 
-The original `/#/allevents` URL redirects to Events.
+Old bookmarks such as `/#/allevents` and `/#/#about` open the corresponding clean URL.
 
 ## Run locally
 
@@ -85,7 +86,7 @@ Run these from the repository root.
 
 | Service | Project directory | Configuration |
 | --- | --- | --- |
-| Vercel | `frontend` | Set `VITE_API_URL` to the Render service URL. The frontend build reads this value. |
+| Vercel | `frontend` | Set `VITE_API_URL` to the Render service URL. [The frontend Vercel config](frontend/vercel.json) serves the app for direct page links. |
 | Render | `Backend` | Set `FRONTEND_URL` to the public site origin and configure the Gmail credentials. Render starts Express with `npm start`. |
 
 After deployment, check `/health` on the Render service and submit a test message through the public contact page. Follow the [deployment guide](DEPLOYMENT.md) for the setup steps.
