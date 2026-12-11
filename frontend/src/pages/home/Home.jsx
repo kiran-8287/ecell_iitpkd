@@ -1,97 +1,66 @@
-import { useEffect, useRef } from 'react';
-import './Home.css';
-import UserCard from '../../components/team/UserCard.jsx';
-import Footer from '../../components/layout/Footer.jsx';
-import Carousel from '../../components/events/Carousel.jsx';
-import scrollArrow from '../../assets/icons/scroll-down.svg';
-import teamData from '../../data/teamData26.js';
+import { Link } from 'react-router-dom';
+import EventCard from '../../components/events/EventCard.jsx';
 import HeroSection from '../../components/hero/HeroSection.jsx';
-import EventFeed from '../../components/events/EventFeed.jsx';
+import PhotoFrame from '../../components/shared/PhotoFrame.jsx';
+import UserCard from '../../components/team/UserCard.jsx';
+import { leadership } from '../../components/team/teamGroups.js';
+import { featuredProgrammes, getEventEditions } from '../../data/events.js';
+import './Home.css';
 
 function Home() {
-    const introContent = useRef(null);
+  const nextEdition = getEventEditions().upcoming[0];
+  const featured = featuredProgrammes
+    .filter(programme => programme.slug !== nextEdition?.programme.slug)
+    .map(programme => ({ programme }));
+  if (nextEdition) featured.unshift(nextEdition);
 
-    function handleClick() {
-        if (introContent.current) {
-            introContent.current.scrollIntoView({ behavior: "smooth" });
-        }
-    }
+  return (
+    <>
+      <HeroSection />
 
-    useEffect(() => {
-        const elements = document.querySelectorAll('.slideUpElt');
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('isVisible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        elements.forEach(element => observer.observe(element));
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <div className="home">
-            <div className="home-overlay">
-                <HeroSection />
-
-                <img src={scrollArrow} alt="Scroll" className="arrow" onClick={handleClick} />
-
-                <div className="intro slideUpElt" ref={introContent} >
-                    <h1>About Us</h1>
-                    <p className="text">
-                        <b>One Powerful Idea Can Change the World. Your Journey Starts Here.</b>
-                        The Entrepreneurship Cell (E-Cell) at IIT Palakkad is where ideas find direction, ambition meets opportunity, and innovation takes its first step toward reality.
-                        At the core is <b>SURGE</b> ("Startup Upscaling and Resource Growth Engine")—a dynamic team of students, faculty, alumni, and experts dedicated to turning ideas into startups.
-                    </p>
-                    <h2>Got an idea? SURGE will help you:</h2>
-                    <div className="list">
-                        <ul className="text">
-                            <li> Build a Team – Connect with coders, designers, and doers.</li>
-                            <li> Get Mentorship – Guidance from industry pros, professors, and alumni.</li>
-                            <li> Develop an MVP – Shape your idea into a working prototype.</li>
-                            <li> Pitch to Investors – Gain access to funding and incubation.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="vision slideUpElt">
-                    <h1>Our Vision</h1>
-                    <p className="text">
-                        The Entrepreneurship Cell of IIT Palakkad envisions building a thriving entrepreneurial ecosystem within the institute. We aspire to empower students to think beyond the ordinary, challenge the status quo, and turn their ideas into ventures that create meaningful impact.                </p>
-                </div>
-
-                <div className="events-activities slideUpElt">
-                    <h1>Events & Activities</h1>
-                    <Carousel />
-                </div>
-
-                <div className="events slideUpElt">
-                    <EventFeed />
-                </div>
-
-                <div className="team slideUpElt">
-                    <h1>Our Team</h1>
-                    <div className="team-grid">
-                        {teamData && teamData.map((member, index) => (
-                            <UserCard
-                                key={index}
-                                name={member.name}
-                                role={member.role}
-                                image={member.image}
-                                mail={member.mail}
-                                linkedin={member.linkedin}
-                                loading={index > 3 ? "lazy" : "eager"}
-                            />
-                        ))}
-                    </div>
-                </div>
-                <Footer />
-            </div>
+      <section className="container home-events" aria-labelledby="home-events-heading">
+        <div className="section-heading">
+          <h2 id="home-events-heading">Events and programmes</h2>
+          <Link className="text-link" to="/events">View all events <span aria-hidden="true">→</span></Link>
         </div>
-    );
+        <div className="home-events__grid">
+          {featured.slice(0, 3).map(({ programme, edition }) => (
+            <EventCard key={programme.slug} programme={programme} edition={edition} />
+          ))}
+        </div>
+      </section>
+
+      <section className="home-about" id="about" tabIndex={-1} aria-labelledby="home-about-heading">
+        <div className="container home-split">
+          <div>
+            <h2 id="home-about-heading">About E-Cell</h2>
+            <p>The Entrepreneurship Cell at IIT Palakkad brings students together to explore entrepreneurship. Through workshops, pitch competitions and showcases, students can work with teammates, test ideas and learn from people who are building ventures.</p>
+            <Link className="text-link" to="/contact">Get in touch <span aria-hidden="true">→</span></Link>
+          </div>
+          <PhotoFrame ratio="16 / 9" placeholder="Wide daylight view of IIT Palakkad campus and the surrounding hills" />
+        </div>
+      </section>
+
+      <section className="container home-campus home-split" aria-labelledby="home-campus-heading">
+        <PhotoFrame ratio="16 / 9" placeholder="Candid photo of IIT Palakkad students working on a prototype or preparing a pitch" />
+        <div>
+          <h2 id="home-campus-heading">From campus</h2>
+          <p>In the Technical Hackathon, teams work against a 48-hour clock to turn a challenge into a working prototype.</p>
+          <Link className="text-link" to="/events/technical-hackathon">Explore the hackathon <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
+      <section className="container home-team" aria-labelledby="home-team-heading">
+        <div className="section-heading">
+          <h2 id="home-team-heading">Meet the team</h2>
+          <Link className="text-link" to="/team">View the full team <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="home-team__grid">
+          {leadership.map(member => <UserCard key={member.name} {...member} />)}
+        </div>
+      </section>
+    </>
+  );
 }
 
 export default Home;

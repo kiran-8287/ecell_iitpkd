@@ -1,12 +1,15 @@
 # E-Cell IIT Palakkad
 
-The official website of the Entrepreneurship Cell at IIT Palakkad. Students can explore E-Cell activities, meet the team, and learn how SURGE (Startup Upscaling and Resource Growth Engine) helps them turn ideas into startups.
+The official website of the Entrepreneurship Cell at IIT Palakkad. Students can explore E-Cell programmes, meet the team and get in touch.
 
 | Page | Path | What you’ll find |
 | --- | --- | --- |
-| Home | `/#/` | The E-Cell vision, SURGE, featured activities, upcoming events, and the team |
-| Events | `/#/allevents` | The activity catalogue, including Start Tank, Startup Expo, hackathons, and workshops |
+| Home | `/#/` | Animated Palakkad Gap artwork, featured programmes, and an introduction to E-Cell |
+| Events | `/#/events` | The 12 programmes, upcoming and past editions, and details for each activity |
+| Team | `/#/team` | The leadership and core team directory |
 | Contact | `/#/contact` | A form for sending a message to the E-Cell team |
+
+The original `/#/allevents` URL redirects to Events.
 
 ## Run locally
 
@@ -44,19 +47,25 @@ The contact page sends a JSON request to `POST /submit`. It requires a name and 
 
 ## Where to make changes
 
-The [frontend](frontend/) uses React 19, Vite, React Router, and CSS. Swiper powers the activity carousel, and WebGL renders the animated hero. The [Express server](Backend/server.js) handles health checks and sends contact emails through Nodemailer. Team and event content live in the frontend source.
+The [frontend](frontend/) uses React 19, Vite, React Router, and CSS. The homepage uses original linework and a short CSS animation. The [Express server](Backend/server.js) handles health checks and sends contact emails through Nodemailer.
 
 Each route has its own folder under `frontend/src/pages/`. Shared components are grouped under `frontend/src/components/`. Images and icons are grouped by purpose in [frontend/src/assets](frontend/src/assets/).
 
 | To update | Start here |
 | --- | --- |
-| Home page copy, SURGE, or the vision section | [Home.jsx](frontend/src/pages/home/Home.jsx) |
-| Upcoming events | [EventFeed.jsx](frontend/src/components/events/EventFeed.jsx). Set an event’s start time with an explicit `+05:30` offset for IST. The feed shows future events in date order. |
-| Featured event slides | [Carousel.jsx](frontend/src/components/events/Carousel.jsx) and [event images](frontend/src/assets/events/) |
-| Full event catalogue | [AllEvents.jsx](frontend/src/pages/events/AllEvents.jsx) |
+| Home page copy and sections | [Home.jsx](frontend/src/pages/home/Home.jsx) |
+| Programme listings, features, images, and editions | [events.js](frontend/src/data/events.js) and [event images](frontend/src/assets/events/) |
+| Events list and detail layout | [Events pages](frontend/src/pages/events/) |
+| Palette, typography, and hero motion | [index.css](frontend/src/index.css) and [hero components](frontend/src/components/hero/) |
 | Team names, roles, contacts, and photos | [teamData26.js](frontend/src/data/teamData26.js) and [team photos](frontend/src/assets/team/2026/). Match the image filename exactly, including case. |
 | Navigation, routes, and footer links | [Navbar.jsx](frontend/src/components/layout/Navbar.jsx), [App.jsx](frontend/src/App.jsx), and [Footer.jsx](frontend/src/components/layout/Footer.jsx) |
 | Contact form or email delivery | [Contacts.jsx](frontend/src/pages/contact/Contacts.jsx) and [server.js](Backend/server.js) |
+
+### Publish an event edition
+
+In `events.js`, add an `editions` entry to the relevant programme once the details are confirmed. Give it a unique `slug` within that programme and set `startsAt` to a full date and time with an explicit offset such as `+05:30` for IST. Use `endsAt` for a multi-hour or multi-day event. A confirmed `registrationUrl` can be paired with a `registrationDeadline`. The site lists future and current editions under Upcoming and moves finished editions to Past. Add a `recap` to show an outcome on the detail page.
+
+To replace an event photo placeholder, update that programme’s `photo` record with the imported image and descriptive `alt` text. Keep `placeholder` as a fallback if the image fails to load. You can supply `srcSet` with the desired widths when multiple sizes are available.
 
 ## Common commands
 

@@ -1,53 +1,58 @@
-import './Footer.css';
 import { Link } from 'react-router-dom';
 import ecellLogo from '../../assets/branding/ecell-logo.png';
 import instagram from '../../assets/icons/instagram.svg';
 import linkedin from '../../assets/icons/linkedin.svg';
 import x from '../../assets/icons/x.svg';
 import youtube from '../../assets/icons/youtube.svg';
-const Footer = () => {
-    const date = new Date().getFullYear();
-  return (
-    <footer>
-        <div className="footer_div1">
-            <div className="footer_r1">
-                <div className="ecell-logo-container ">
-                    <img src={ecellLogo} alt="" className="ecell-logo" />
-                </div>
-                <h3 >E-Cell IIT PALAKKAD</h3>
-                <h3>The Fire Within</h3>
-            </div>
-            <div className="footer_r2">
-                <ul>
-                    <li><h3>Social Media</h3></li>
-                    <li><a href="https://www.instagram.com/ecell_iitpkd?igsh=MXg1b3RjYzlibXU5dg==" target="_blank"><img src={instagram} alt="" /></a></li>
-                    <li><a href="https://www.linkedin.com/company/ecell-iitpkd/" target="_blank"><img src={linkedin} alt="" /></a></li>
-                    <li><a href="https://x.com/E_Cell_IITPKD" target="_blank"><img src={x} alt="" /></a></li>
-                    <li><a href="https://www.youtube.com/channel/UCMBYD5neK0bhsYHuios9KPw" target="_blank"><img src={youtube} alt="" /></a></li>
-                </ul>
-            </div>
-            <div className="footer_r3">
-                
-                <ul>
-                    <li><h3>Useful Links</h3> </li>
-                    <li><Link to='/' style={{textDecorationLine:'none' , color:'#fbc45e'}}>Home</Link></li>
-                    <li><Link to='/contact' style={{textDecorationLine:'none' , color:'#fbc45e'}}>Contact</Link></li>
-                    <li><Link to='/allevents' style={{textDecorationLine:'none' , color:'#fbc45e'}}>Events</Link></li>
-                </ul>
-            </div>
-            <div className="footer_r4">
-                <h3>CONTACT</h3>
-                <address>Indian Institute of Technology Palakkad <br></br>
-                        Kanjikode | Palakkad <br />
-                        Kerala | Pin: 678623</address>
-                <p>Mail : Surge@iitpkd.ac.in</p>
-            </div>
-        </div>
-        <div className="footer_div2">
-            © {date} Copyright: E-Cell IIT Palakkad
-        </div>
-    </footer>
-  )
-}
+import { campusAddress, contactEmail } from '../../pages/contact/contactDetails.js';
+import './Footer.css';
 
-export default Footer
+const socialLinks = [
+  { label: 'Instagram', icon: instagram, url: 'https://www.instagram.com/ecell_iitpkd' },
+  { label: 'LinkedIn', icon: linkedin, url: 'https://www.linkedin.com/company/ecell-iitpkd/' },
+  { label: 'X', icon: x, url: 'https://x.com/E_Cell_IITPKD' },
+  { label: 'YouTube', icon: youtube, url: 'https://www.youtube.com/channel/UCMBYD5neK0bhsYHuios9KPw' },
+];
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="site-footer__grid">
+          <div>
+            <Link to="/" className="site-footer__brand">
+              <img src={ecellLogo} alt="" width="44" height="44" />
+              <span>E-Cell IIT Palakkad</span>
+            </Link>
+            <ul className="site-footer__social" aria-label="Social media">
+              {socialLinks.map(({ label, icon, url }) => (
+                <li key={label}>
+                  <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
+                    <img src={icon} alt="" width="18" height="18" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <nav aria-label="Footer navigation">
+            <h2 className="site-footer__heading">Explore</h2>
+            <ul className="site-footer__links">
+              <li><Link to="/#about">About</Link></li>
+              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/team">Team</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+            </ul>
+          </nav>
+          <section aria-labelledby="footer-contact-heading">
+            <h2 className="site-footer__heading" id="footer-contact-heading">Contact</h2>
+            <address>
+              {campusAddress.map(line => <span key={line}>{line}</span>)}
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </address>
+          </section>
+        </div>
+        <p className="site-footer__credit">© {new Date().getFullYear()} E-Cell IIT Palakkad</p>
+      </div>
+    </footer>
+  );
+}

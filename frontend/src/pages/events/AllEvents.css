@@ -1,126 +1,60 @@
-.all-events {
-    margin: auto;
-    width: 90%;
-    max-width: 1200px;
-    padding-bottom: calc(8rem + env(safe-area-inset-bottom)); /* Safe area padding */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 1rem;
-    margin-top: 6rem;
+.events-page {
+  padding-bottom: clamp(2.625rem, 6.5vw, 5.375rem);
 }
 
-/* General Card Container */
-.all-events > div {
-    display: flex;
-    width: 100%;
-    min-height: 350px; /* Use min-height so it grows if text is long */
-    margin-bottom: 4rem;
-    padding: 2.5rem;
-    border-radius: 20px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-    background: rgba(255, 255, 255, 0.03); /* Subtle backdrop */
-    backdrop-filter: blur(5px);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+.events-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Zig-Zag Layout for Desktop */
-.all-events > :nth-child(odd) {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: 4px solid white;
-    flex-direction: row;
-    text-align: left;
+.events-views a {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.125rem;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
-.all-events > :nth-child(even) {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-right: 4px solid #fbc45e;
-    flex-direction: row-reverse;
-    text-align: right;
+.events-views a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-/* Image/Video Container */
-.card, .eventImg {
-    height: 16rem;
-    width: 16rem;
-    min-width: 16rem; /* Prevent shrinking */
-    object-fit: cover;
-    border-radius: 50%;
-    border: 5px solid rgba(255,255,255,0.1);
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    background-color: #0f2027;
+.events-views a[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
 }
 
-.event-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.events-results {
+  margin-top: 2rem;
 }
 
-.event-content h1 {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    color: #fbc45e;
-    margin-bottom: 1rem;
-    margin-top: 0;
+.events-empty {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--tint);
 }
 
-.desc {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: #EAF6FB;
-    margin: 0;
+.events-empty h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 900px) {
-    .all-events > div {
-        flex-direction: column !important; /* Force stacking */
-        text-align: center !important;
-        height: auto;
-        padding: 2rem 1.5rem;
-        gap: 2rem;
-    }
-
-    .all-events > :nth-child(odd), 
-    .all-events > :nth-child(even) {
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-top: 4px solid white; /* Move accent to top */
-        border-left: none;
-        border-right: none;
-    }
-    .all-events > :nth-child(even) {
-        border-top-color: #fbc45e;
-    }
-
-    .card, .eventImg {
-        width: 12rem;
-        height: 12rem;
-        min-width: 12rem;
-        margin-bottom: 0;
-    }
-
-    .event-content {
-        width: 100%;
-        align-items: center;
-    }
-    
-    .desc {
-        text-align: center;
-        text-justify: auto;
-    }
-}
-
-@media (max-width: 500px) {
-    .all-events {
-        width: 95%;
-        margin-top: 4rem;
-    }
-    .card, .eventImg {
-        width: 10rem;
-        height: 10rem;
-        min-width: 10rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .events-views a {
+    transition: none;
+  }
 }
