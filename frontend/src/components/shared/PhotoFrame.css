@@ -1,9 +1,10 @@
 .photo-frame {
   position: relative;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  background: var(--tint);
+  background: var(--surface);
+  border: 1px solid var(--rule);
 }
 
 .photo-frame > img {
@@ -23,13 +24,15 @@
   justify-items: center;
   gap: 0.25rem;
   padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: linear-gradient(135deg, #10192e 0%, #0b1220 100%);
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .photo-frame__placeholder strong {
+  color: var(--brass-soft);
   font-family: var(--display);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
 }
 
 .photo-frame__placeholder span {

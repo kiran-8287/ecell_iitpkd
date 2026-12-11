@@ -14,16 +14,46 @@ const socialLinks = [
   { label: 'YouTube', icon: youtube, url: 'https://www.youtube.com/channel/UCMBYD5neK0bhsYHuios9KPw' },
 ];
 
+const exploreLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About & SURGE', to: '/about' },
+  { label: 'Events', to: '/events' },
+  { label: 'Team', to: '/team' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const flagshipLinks = [
+  { label: 'Start Tank', to: '/events/start-tank' },
+  { label: 'Technical Hackathon', to: '/events/technical-hackathon' },
+  { label: 'Startup Expo', to: '/events/startup-expo' },
+  { label: 'IdeaThon', to: '/events/ideathon' },
+  { label: 'All Programmes', to: '/events' },
+];
+
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="site-footer__grid">
+        <div className="site-footer__cta">
           <div>
+            <p className="section-kicker">Build with E-Cell</p>
+            <p className="site-footer__cta-title">Have an early idea or want to partner on an event?</p>
+          </div>
+          <div className="site-footer__cta-actions">
+            <Link className="button button--primary" to="/contact">Get in touch <span aria-hidden="true">→</span></Link>
+            <Link className="button" to="/events">Browse programmes</Link>
+          </div>
+        </div>
+
+        <div className="site-footer__grid">
+          <div className="site-footer__about">
             <Link to="/" className="site-footer__brand">
-              <img src={ecellLogo} alt="" width="44" height="44" />
+              <img src={ecellLogo} alt="" width="40" height="40" />
               <span>E-Cell IIT Palakkad</span>
             </Link>
+            <p className="site-footer__summary">
+              Fostering student entrepreneurship at IIT Palakkad through SURGE, flagship pitch challenges, hackathons, and founder showcases.
+            </p>
             <ul className="site-footer__social" aria-label="Social media">
               {socialLinks.map(({ label, icon, url }) => (
                 <li key={label}>
@@ -34,24 +64,38 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
           <nav aria-label="Footer navigation">
             <h2 className="site-footer__heading">Explore</h2>
             <ul className="site-footer__links">
-              <li><Link to="/about">About</Link></li>
-              <li><Link to="/events">Events</Link></li>
-              <li><Link to="/team">Team</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+              {exploreLinks.map(({ label, to }) => (
+                <li key={label}><Link to={to}>{label}</Link></li>
+              ))}
             </ul>
           </nav>
-          <section aria-labelledby="footer-contact-heading">
-            <h2 className="site-footer__heading" id="footer-contact-heading">Contact</h2>
+
+          <nav aria-label="Flagship programmes">
+            <h2 className="site-footer__heading">Programmes</h2>
+            <ul className="site-footer__links">
+              {flagshipLinks.map(({ label, to }) => (
+                <li key={label}><Link to={to}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <section aria-labelledby="footer-contact-heading" className="site-footer__contact">
+            <h2 className="site-footer__heading" id="footer-contact-heading">Campus &amp; Inbox</h2>
             <address>
               {campusAddress.map(line => <span key={line}>{line}</span>)}
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              <a className="site-footer__mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
             </address>
           </section>
         </div>
-        <p className="site-footer__credit">© {new Date().getFullYear()} E-Cell IIT Palakkad</p>
+
+        <div className="site-footer__bottom">
+          <p>© {new Date().getFullYear()} Entrepreneurship Cell, IIT Palakkad</p>
+          <p>Nila &amp; Sahyadri Campuses · Kerala</p>
+        </div>
       </div>
     </footer>
   );

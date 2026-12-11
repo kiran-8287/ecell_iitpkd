@@ -12,9 +12,15 @@ const views = [
 export default function AllEvents() {
   const [searchParams] = useSearchParams();
   const view = views.find(({ key }) => key === searchParams.get('view')) ?? views[0];
+  const editions = getEventEditions();
+  const counts = {
+    programmes: programmes.length,
+    upcoming: editions.upcoming.length,
+    past: editions.past.length,
+  };
   const entries = view.key === 'programmes'
     ? programmes.map((programme) => ({ programme }))
-    : getEventEditions()[view.key];
+    : editions[view.key];
 
   return (
     <div className="container events-page">
@@ -26,7 +32,8 @@ export default function AllEvents() {
       <nav className="events-views" aria-label="Event views">
         {views.map(({ key, title, path }) => (
           <Link to={path} key={key} aria-current={view.key === key ? 'page' : undefined}>
-            {title}
+            <span>{title}</span>
+            <span className="events-views__count">{counts[key]}</span>
           </Link>
         ))}
       </nav>
@@ -34,12 +41,13 @@ export default function AllEvents() {
       <section aria-label={view.title} className="events-results">
         {entries.length > 0 ? (
           <div className="programme-grid">
-            {entries.map(({ programme, edition }) => (
+            {entries.map(({ programme, edition }, index) => (
               <EventCard
                 key={edition ? `${programme.slug}/${edition.slug}` : programme.slug}
                 programme={programme}
                 edition={edition}
                 heading="h2"
+                index={index}
               />
             ))}
           </div>

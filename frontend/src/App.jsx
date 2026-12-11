@@ -2,8 +2,8 @@ import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
-import About from './pages/about/About.jsx';
 import Home from './pages/home/Home.jsx';
+import About from './pages/about/About.jsx';
 
 const AllEvents = lazy(() => import('./pages/events/AllEvents.jsx'));
 const EventDetail = lazy(() => import('./pages/events/EventDetail.jsx'));
@@ -13,25 +13,9 @@ const Contacts = lazy(() => import('./pages/contact/Contacts.jsx'));
 const siteName = 'E-Cell IIT Palakkad';
 const pageNames = { '/': '', '/about': 'About', '/events': 'Events', '/team': 'Team', '/contact': 'Contact' };
 
-function legacyDestination({ pathname, search, hash }) {
-  if (pathname !== '/' || (hash !== '#about' && !hash.startsWith('#/'))) return null;
-
-  const { origin } = window.location;
-  try {
-    const target = new URL(hash === '#about' ? '/about' : hash.slice(1), origin);
-    if (target.origin !== origin || target.pathname.startsWith('//')) return null;
-
-    const aboutSection = target.pathname === '/' && target.hash === '#about';
-    const path = aboutSection ? '/about' : target.pathname;
-    return `${path}${target.search || search}`;
-  } catch {
-    return null;
-  }
-}
-
 function EventsAlias() {
-  const { search } = useLocation();
-  return <Navigate to={{ pathname: '/events', search }} replace />;
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/events', search, hash }} replace />;
 }
 
 function NotFound() {
@@ -48,34 +32,34 @@ function NotFound() {
 }
 
 function App() {
-  const location = useLocation();
-  const { pathname } = location;
-  const legacyPath = legacyDestination(location);
+  const { pathname, hash, key } = useLocation();
   const main = useRef(null);
   const previous = useRef(null);
 
   useLayoutEffect(() => {
     const route = pathname.toLowerCase().replace(/\/$/, '') || '/';
-    if (legacyPath || route === '/allevents') return;
+    if (route === '/allevents') return;
 
     const name = pageNames[route] ?? (route.startsWith('/events/') ? 'Events' : 'Page not found');
     document.title = name ? `${name} | ${siteName}` : siteName;
 
-    if (previous.current !== route) {
+    if (route === '/' && hash === '#about') {
+      const about = document.getElementById('about');
+      about?.focus({ preventScroll: true });
+      about?.scrollIntoView();
+    } else if (previous.current?.route !== route || previous.current?.hash !== hash) {
       window.scrollTo(0, 0);
       if (previous.current) main.current?.focus({ preventScroll: true });
     }
 
-    previous.current = route;
-  }, [pathname, legacyPath]);
+    previous.current = { route, hash };
+  }, [pathname, hash, key]);
 
   function skipToContent(event) {
     event.preventDefault();
     main.current?.focus({ preventScroll: true });
     main.current?.scrollIntoView();
   }
-
-  if (legacyPath) return <Navigate to={legacyPath} replace />;
 
   return (
     <>

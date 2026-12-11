@@ -94,6 +94,35 @@ export const featuredProgrammes = ['start-tank', 'technical-hackathon', 'startup
   (slug) => programmes.find((programme) => programme.slug === slug),
 );
 
+const programmeGraphics = {
+  'start-tank': { kicker: 'Flagship Pitch', tag: 'Audience-backed pitch' },
+  'startup-expo': { kicker: 'Venture Showcase', tag: 'Investor & founder expo' },
+  'technical-hackathon': { kicker: 'Build Sprint', tag: '48-hour prototype challenge' },
+  ideathon: { kicker: '24-Hour Sprint', tag: 'Strategy & product plan' },
+  techxpo: { kicker: 'Project Exhibition', tag: 'Inter-college demos' },
+  'business-plan-competition': { kicker: 'Venture Pitch', tag: 'Jury-evaluated plan' },
+  'product-launch-challenge': { kicker: 'Go-To-Market', tag: 'Branding & launch strategy' },
+  'networking-dinners-and-industry-meetups': { kicker: 'Invite-Only', tag: 'Founders & mentors' },
+  'technical-and-entrepreneurial-workshops': { kicker: 'Skill Lab', tag: 'Hands-on sessions' },
+  mun: { kicker: 'Policy & Debate', tag: 'Entrepreneurship committee' },
+  'live-trading-simulation': { kicker: 'Market Sim', tag: 'Real-time trading desk' },
+  'investment-game': { kicker: 'Deal Room', tag: 'Investor simulation' },
+};
+
+export function getProgrammeGraphic(programme, index, fallbackContext) {
+  const base = programmeGraphics[programme?.slug] ?? {
+    kicker: fallbackContext || 'Programme',
+    tag: 'E-Cell IIT Palakkad',
+  };
+  const prefix = typeof index === 'number' && index >= 0
+    ? `${String(index + 1).padStart(2, '0')} / `
+    : '';
+  return {
+    kicker: `${prefix}${base.kicker}`,
+    tag: base.tag,
+  };
+}
+
 export const editionLabels = {
   upcoming: 'Upcoming',
   ongoing: 'In progress',

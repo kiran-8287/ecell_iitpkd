@@ -1,6 +1,13 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import PhotoFrame from '../../components/shared/PhotoFrame.jsx';
-import { editionLabels, eventPath, formatEventDate, getProgrammeEditions, programmes } from '../../data/events.js';
+import {
+  editionLabels,
+  eventPath,
+  formatEventDate,
+  getProgrammeEditions,
+  getProgrammeGraphic,
+  programmes,
+} from '../../data/events.js';
 import './EventDetail.css';
 
 const detailImageSizes = '(min-width: 1376px) 615px, (min-width: 960px) 47vw, 90vw';
@@ -63,6 +70,8 @@ export default function EventDetail() {
   }
 
   const photo = edition?.photo ?? programme.photo;
+  const programmeIndex = programmes.findIndex((item) => item.slug === programme.slug);
+  const graphicMeta = getProgrammeGraphic(programme, programmeIndex, edition?.format ?? programme.format);
   const backPath = edition ? `/events?view=${edition.status === 'past' ? 'past' : 'upcoming'}` : '/events';
   const sortedEditions = editions.sort((first, second) => {
     if (first.status === 'past' && second.status === 'past') return second.startTime - first.startTime;
@@ -86,24 +95,56 @@ export default function EventDetail() {
           {edition && <EventFacts programme={programme} edition={edition} />}
           {!edition && (
             <div className="event-detail__availability">
-              {programme.format && <p>{programme.format}</p>}
-              {editions.length === 0 && <p>Dates and registration details will appear when an edition is announced.</p>}
+              {programme.format && <p className="event-detail__format">{programme.format}</p>}
+              {editions.length === 0 && (
+                <>
+                  <p>Dates and registration details will appear when an edition is announced.</p>
+                  <div className="event-detail__highlights">
+                    <p className="event-detail__highlights-label">
+                      Want to collaborate, sponsor, or participate?
+                    </p>
+                    <div className="event-detail__highlights-actions">
+                      <Link className="text-link" to="/contact">
+                        Get in touch <span aria-hidden="true">→</span>
+                      </Link>
+                      <Link className="text-link" to="/events">
+                        Back to all programmes
+                      </Link>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           )}
         </div>
 
-        <figure className="event-detail__photo">
-          <PhotoFrame
-            src={photo?.src}
-            srcSet={photo?.srcSet}
-            sizes={detailImageSizes}
-            alt={photo?.alt}
-            placeholder={photo?.placeholder ?? programme.photo?.placeholder}
-            ratio="16 / 10"
-            loading="eager"
-          />
-          {photo?.caption && <figcaption>{photo.caption}</figcaption>}
-        </figure>
+        {photo?.src ? (
+          <figure className="event-detail__photo">
+            <PhotoFrame
+              src={photo.src}
+              srcSet={photo.srcSet}
+              sizes={detailImageSizes}
+              alt={photo.alt}
+              placeholder={photo.placeholder ?? programme.photo?.placeholder}
+              ratio="16 / 10"
+              loading="eager"
+            />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        ) : (
+          <div className="event-detail__graphic" aria-hidden="true">
+            <span className="event-detail__graphic-kicker">{graphicMeta.kicker}</span>
+            <div className="event-detail__graphic-footer">
+              <p className="event-detail__graphic-title">{edition?.title ?? programme.title}</p>
+              <div className="event-detail__graphic-badges">
+                <span className="event-detail__graphic-tag">{graphicMeta.tag}</span>
+                {programme.format && (
+                  <span className="event-detail__graphic-tag">{programme.format}</span>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {!edition && sortedEditions.length > 0 && (
