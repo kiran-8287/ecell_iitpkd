@@ -15,7 +15,7 @@
 Push the restructured monorepo to GitHub:
 ```bash
 git add .
-git commit -m "Restructure to monorepo: frontend/ + backend/"
+git commit -m "Restructure to monorepo: frontend/ + Backend/"
 git push origin main
 ```
 
@@ -26,7 +26,7 @@ git push origin main
 2. Click **New +** → **Web Service**
 3. Connect your GitHub repo
 4. Render will auto-detect `render.yaml` - review settings:
-   - **Root Directory**: `backend`
+   - **Root Directory**: `Backend`
    - **Build Command**: `npm install`
    - **Start Command**: `npm start`
 5. Click **Create Web Service**
@@ -34,7 +34,7 @@ git push origin main
 ### Option B: Manual Setup
 1. New Web Service → Connect repo
 2. Configure:
-   - **Root Directory**: `backend`
+   - **Root Directory**: `Backend`
    - **Build Command**: `npm install`
    - **Start Command**: `npm start`
    - **Plan**: Free
@@ -95,7 +95,7 @@ After both deployments:
 cd frontend && npm run dev
 
 # Terminal 2 - Backend
-cd backend && npm run dev
+cd Backend && npm run dev
 ```
 
 Create `frontend/.env`:
@@ -103,7 +103,7 @@ Create `frontend/.env`:
 VITE_API_URL=http://localhost:3000
 ```
 
-Create `backend/.env`:
+Create `Backend/.env`:
 ```
 NODE_ENV=development
 PORT=3000

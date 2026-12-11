@@ -1,29 +1,21 @@
-import Home from "./components/Home"
-import Navbar from "./components/Navbar";
-import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import AllEvents from "./pages/AllEvents.jsx";
-import Contacts from "./pages/Contacts.jsx";
-import './App.css'
-import Footer from "./components/Footer.jsx";
-function App() {
+import Home from './pages/home/Home.jsx';
+import Navbar from './components/layout/Navbar.jsx';
+import { Route, Routes } from 'react-router-dom';
+import AllEvents from './pages/events/AllEvents.jsx';
+import Contacts from './pages/contact/Contacts.jsx';
+import './App.css';
 
+function App() {
   return (
     <>
-    <Navbar></Navbar>
-    {/* <RightNavBar/> */}
-    {/* <Router> */}  
-    {/* if Router is present then it is not rendering the website */}
-        <Routes>
-                  <Route path="/" element={<Home></Home>}></Route>
-                  <Route path="/allevents" element={<AllEvents></AllEvents>}></Route>
-                  <Route path="/contact" element={<Contacts></Contacts>}></Route>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/allevents" element={<AllEvents />} />
+        <Route path="/contact" element={<Contacts />} />
       </Routes>
-    {/* </Router> */}
-    
-      
     </>
   );
 }
 
-export default App
+export default App;
